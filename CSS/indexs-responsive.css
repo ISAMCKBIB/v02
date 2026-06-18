@@ -1,0 +1,305 @@
+/* ============================================================
+   PIC Tools — Responsive Enhancement
+   CARA PAKAI: tambahkan SETELAH <link rel="stylesheet" href="style/pic-light.css">
+   ============================================================ */
+
+/* ── BASE ── */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* ── HAMBURGER BUTTON (hidden di desktop) ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 6px;
+  flex-shrink: 0;
+  transition: background .15s;
+}
+
+.hamburger:hover {
+  background: var(--surface2);
+}
+
+.hamburger span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--muted);
+  border-radius: 2px;
+  transition: all .25s ease;
+}
+
+/* Animasi hamburger → X saat sidebar open */
+.hamburger.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ── SIDEBAR OVERLAY (background gelap saat mobile) ── */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, .45);
+  z-index: 99;
+  opacity: 0;
+  transition: opacity .25s;
+}
+
+/* ============================================================
+   TABLET (max 1024px)
+   ============================================================ */
+@media (max-width: 1024px) {
+  :root { --sidebar: 200px; }
+
+  .content {
+    padding: 20px;
+  }
+
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .master-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ============================================================
+   MOBILE / TABLET KECIL (max 768px)
+   ============================================================ */
+@media (max-width: 768px) {
+
+  /* ── Sidebar: keluar dari flow, toggle via JS ── */
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform .25s cubic-bezier(.16, 1, .3, 1);
+    z-index: 100;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  /* ── Overlay aktif saat sidebar terbuka ── */
+  .sidebar-overlay {
+    display: block;
+  }
+
+  .sidebar-overlay.is-open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  /* ── Main konten: full width tanpa margin sidebar ── */
+  .main {
+    margin-left: 0;
+  }
+
+  /* ── Topbar: tampilkan hamburger ── */
+  .hamburger {
+    display: flex;
+  }
+
+  .topbar {
+    padding: 10px 16px;
+    gap: 10px;
+  }
+
+  .topbar-title {
+    font-size: 14px;
+  }
+
+  .topbar-sub {
+    display: none; /* sembunyikan tanggal di mobile, ngabisin space */
+  }
+
+  /* ── Content area ── */
+  .content {
+    padding: 14px;
+    max-width: 100%;
+  }
+
+  /* ── Stat grid: 2 kolom ── */
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    padding: 12px 14px 10px;
+  }
+
+  /* ── Alert banner ── */
+  .alert-banner {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+
+  /* ── Filter bar: wrap & full width ── */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .filter-bar select,
+  .filter-bar input {
+    width: 100%;
+    font-size: 16px; /* cegah auto-zoom iOS */
+  }
+
+  /* ── Tabel: scroll horizontal ── */
+  #temuanTableWrap > div,
+  #jadwalTableWrap > div,
+  #empTableWrap > div,
+  #logTableWrap > div {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 600px; /* jamin tabel bisa scroll */
+  }
+
+  /* ── Master grid: 1 kolom ── */
+  .master-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  /* ── Drawer: full width di mobile ── */
+  .drawer {
+    width: 100%;
+  }
+
+  /* ── Toast ── */
+  .toast {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    max-width: 100%;
+  }
+
+  /* ── Topbar actions: kecilkan tombol ── */
+  .topbar-actions .btn-sm span {
+    display: none;
+  }
+}
+
+/* ============================================================
+   MOBILE KECIL (max 480px)
+   ============================================================ */
+@media (max-width: 480px) {
+
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .stat-card {
+    padding: 10px 12px 8px;
+  }
+
+  .content {
+    padding: 12px;
+  }
+
+  .topbar {
+    padding: 8px 12px;
+  }
+
+  .master-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Close form full width */
+  .close-section {
+    padding: 12px;
+  }
+}
+
+/* ============================================================
+   HP JADUL (max 360px)
+   ============================================================ */
+@media (max-width: 360px) {
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   SAFE AREA — iPhone notch & home indicator
+   ============================================================ */
+@supports (padding: env(safe-area-inset-bottom)) {
+  @media (max-width: 480px) {
+    .toast {
+      bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+  }
+}
+
+/* ============================================================
+   TOUCH DEVICE — matikan hover yang nyangkut
+   ============================================================ */
+@media (hover: none) {
+  .master-card:hover {
+    transform: none;
+    box-shadow: var(--shadow);
+  }
+
+  .nav-item:hover {
+    background: transparent;
+    color: var(--muted);
+  }
+
+  .nav-item.active:hover {
+    background: var(--accent-lt);
+    color: var(--accent);
+  }
+}
+
+/* ── FORCE FIX ── */
+@media (max-width: 768px) {
+  .stat-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px !important;
+  }
+
+  .content {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .alert-banner {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    white-space: normal !important;
+  }
+
+  /* Cari elemen yang bikin overflow */
+  * {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
