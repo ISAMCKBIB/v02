@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — PIC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Css/pic-light.css">
+  <link rel="stylesheet" href="Css/indexs-responsive.css">
+</head>
+<body>
+
+  <div class="toast" id="toast">
+    <span id="toastIcon">✅</span>
+    <span id="toastMsg"></span>
+  </div>
+
+  <div class="drawer-bg" id="drawerBg" onclick="closeDrawer()"></div>
+
+  <div class="drawer" id="drawer">
+    <div class="drawer-head">
+      <div class="drawer-title" id="drawerTitle">Detail Temuan</div>
+      <div id="drawerBadge"></div>
+      <div class="drawer-close" onclick="closeDrawer()">✕</div>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-footer" id="drawerFooter"></div>
+  </div>
+
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-row">
+        <div class="brand-icon">⛏️</div>
+        <div>
+          <div class="brand-name">PIC Tools</div>
+          <div class="brand-sub">Tugas & MONITOR</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="user-card">
+      <div class="user-name" id="userName">Loading...</div>
+      <div class="user-role" id="userRoleBadge">—</div>
+      <div class="user-area" id="userArea"></div>
+    </div>
+
+    <nav class="nav" id="navMenu">
+      </nav>
+
+    <div class="sidebar-footer">
+  <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+</div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="topbarTitle">Dashboard</div>
+        <div class="topbar-sub" id="topbarSub"></div>
+      </div>
+      <div class="topbar-actions" id="topbarActions"></div>
+      <div id="emailBanner" style="display:none;background:var(--color-background-info);border-bottom:0.5px solid var(--color-border-info);padding:8px 24px;font-size:12px;color:var(--color-text-info);align-items:center;gap:8px">
+        📧 Dibuka dari link email — temuan sedang dimuat...
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="page active" id="page-overview">
+        <div id="alertBanners"></div>
+        <div class="stat-grid" id="statGrid"></div>
+        <div class="section-hdr">
+          <div class="section-title">Temuan Terbaru</div>
+          <span class="section-count" id="temuanCount"></span>
+        </div>
+        <div class="tbl-wrap">
+          <div class="tbl-filter">
+            <select class="filter-select" id="filterStatus" onchange="filterTemuan()">
+              <option value="">Semua status</option>
+              <option value="OPEN">Open</option>
+              <option value="CLOSED">Closed</option>
+            </select>
+            <select class="filter-select" id="filterRisiko" onchange="filterTemuan()">
+              <option value="">Semua risiko</option>
+              <option>CRITICAL</option>
+              <option>HIGH</option>
+              <option>MEDIUM</option>
+              <option>LOW</option>
+            </select>
+            <input class="filter-input" id="searchTemuan" placeholder="🔍 Cari alat, area, pertanyaan..." oninput="filterTemuan()">
+          </div>
+          <div id="temuanTableWrap">
+            <div class="loader"><div class="dot-loader"><span></span><span></span><span></span></div> Memuat data...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-jadwal">
+        <div class="section-hdr">
+          <div class="section-title">Jadwal Inspeksi</div>
+        </div>
+        <div class="tbl-wrap">
+          <div id="jadwalTableWrap">
+            <div class="loader"><div class="dot-loader"><span></span><span></span><span></span></div> Memuat jadwal...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-master">
+        <div class="master-grid" id="masterGrid"></div>
+        <div class="section-hdr">
+          <div class="section-title">Activity Log Terbaru</div>
+        </div>
+        <div class="tbl-wrap">
+          <div id="logTableWrap">
+            <div class="loader"><div class="dot-loader"><span></span><span></span><span></span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-employee">
+        <div class="tbl-wrap">
+          <div class="tbl-filter">
+            <input class="filter-input" id="searchEmp" placeholder="🔍 Cari nama / email..." oninput="filterEmployee()">
+            <select class="filter-select" id="filterRole" onchange="filterEmployee()">
+              <option value="">Semua role</option>
+              <option>INSPECTOR</option>
+              <option>PIC</option>
+              <option>ADMIN</option>
+              <option>VIEWER</option>
+            </select>
+          </div>
+          <div id="empTableWrap">
+            <div class="loader"><div class="dot-loader"><span></span><span></span><span></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Tetap jaga jika Apps Script mempassing variabel ini secara global via templating
+    var targetInspeksi = typeof targetInspeksi !== 'undefined' ? targetInspeksi : null;
+  </script>
+  <script src="Java/pic.js"></script>
+</body>
+</html>
